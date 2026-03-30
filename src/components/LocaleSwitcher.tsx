@@ -19,7 +19,11 @@ export const LocaleSwitcher = () => {
   const locale = useLocale();
 
   const handleChange = (value: string) => {
-    router.push(pathname, { locale: value });
+    const nextPathname = pathname === '/'
+      ? pathname
+      : `/${pathname.split('/').filter(Boolean).slice(0, 1).join('/')}`;
+
+    router.push(nextPathname, { locale: value });
     router.refresh();
   };
 
