@@ -7,6 +7,7 @@ import {
 import createMiddleware from 'next-intl/middleware';
 
 import { AllLocales, AppConfig } from './utils/AppConfig';
+import { getI18nPath } from './utils/Helpers';
 
 const intlMiddleware = createMiddleware({
   locales: AllLocales,
@@ -16,7 +17,7 @@ const intlMiddleware = createMiddleware({
 
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
-  '/:locale/dashboard(.*)',
+  '/:locale/dashboard',
   '/onboarding(.*)',
   '/:locale/onboarding(.*)',
   '/api(.*)',
@@ -34,10 +35,7 @@ export default function middleware(
   ) {
     return clerkMiddleware(async (auth, req) => {
       if (isProtectedRoute(req)) {
-        const locale
-          = req.nextUrl.pathname.match(/(\/.*)\/dashboard/)?.at(1) ?? '';
-
-        const signInUrl = new URL(`${locale}/sign-in`, req.url);
+        const signInUrl = new URL('/sign-in', req.url);
 
         await auth.protect({
           // `unauthenticatedUrl` is needed to avoid error: "Unable to find `next-intl` locale because the middleware didn't run on this request"
@@ -54,7 +52,7 @@ export default function middleware(
         && !req.nextUrl.pathname.endsWith('/organization-selection')
       ) {
         const orgSelection = new URL(
-          '/onboarding/organization-selection',
+          getI18nPath('/onboarding/organization-selection', req.nextUrl.locale),
           req.url,
         );
 

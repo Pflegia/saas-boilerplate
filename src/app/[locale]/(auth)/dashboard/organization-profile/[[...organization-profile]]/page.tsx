@@ -20,7 +20,10 @@ const OrganizationProfilePage = (props: { params: { locale: string } }) => {
           '/dashboard/organization-profile',
           props.params.locale,
         )}
-        afterLeaveOrganizationUrl="/onboarding/organization-selection"
+        afterLeaveOrganizationUrl={getI18nPath(
+          '/onboarding/organization-selection',
+          props.params.locale,
+        )}
         appearance={{
           elements: {
             rootBox: 'w-full',
