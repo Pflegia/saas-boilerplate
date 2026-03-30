@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 import { DashboardHeader } from '@/features/dashboard/DashboardHeader';
+import { getI18nPath } from '@/utils/Helpers';
 
 export async function generateMetadata(props: { params: { locale: string } }) {
   const t = await getTranslations({
@@ -15,8 +16,12 @@ export async function generateMetadata(props: { params: { locale: string } }) {
   };
 }
 
-export default function DashboardLayout(props: { children: React.ReactNode }) {
+export default function DashboardLayout(props: {
+  children: React.ReactNode;
+  params: { locale: string };
+}) {
   const t = useTranslations('DashboardLayout');
+  const locale = props.params.locale;
 
   return (
     <>
@@ -25,7 +30,7 @@ export default function DashboardLayout(props: { children: React.ReactNode }) {
           <DashboardHeader
             menu={[
               {
-                href: '/dashboard',
+                href: getI18nPath('/dashboard', locale),
                 label: t('home'),
               },
               // PRO: Link to the /dashboard/todos page
@@ -34,7 +39,7 @@ export default function DashboardLayout(props: { children: React.ReactNode }) {
                 label: t('members'),
               },
               {
-                href: '/dashboard/organization-profile',
+                href: getI18nPath('/dashboard/organization-profile', locale),
                 label: t('settings'),
               },
               // PRO: Link to the /dashboard/billing page
