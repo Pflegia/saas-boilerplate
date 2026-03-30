@@ -10,6 +10,10 @@ export function cn(...inputs: ClassValue[]) {
 export const MILLISECONDS_IN_ONE_DAY = 86_400_000;
 
 export const getBaseUrl = () => {
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+
   if (process.env.NEXT_PUBLIC_APP_URL) {
     return process.env.NEXT_PUBLIC_APP_URL;
   }
@@ -21,10 +25,6 @@ export const getBaseUrl = () => {
     return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   }
 
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-
   return 'http://localhost:3000';
 };
 
@@ -34,4 +34,8 @@ export const getI18nPath = (url: string, locale: string) => {
   }
 
   return `/${locale}${url}`;
+};
+
+export const getAbsoluteUrl = (url: string, locale = AppConfig.defaultLocale) => {
+  return new URL(getI18nPath(url, locale), getBaseUrl()).toString();
 };
